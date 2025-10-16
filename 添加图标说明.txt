@@ -1,0 +1,70 @@
+FormBase 项目 - 添加图标说明
+=====================================
+
+【图标来源】
+---------------------------------
+在原型代码中找到的 logo 图片地址：
+https://lh3.googleusercontent.com/aida-public/AB6AXuB3HPZyV0g0CKwV8zef8ryBzskTI_w7oGFAeBk-0JL3pmM8_KY4Di-_akVwcCraBWtEXSOymX-SgFb7hzhJAfY5ZU_ZDBGyuGoslhWd8jXdvEkU7Q7_QDOaPr4O4sXnKl2smACdnRjS0YP5upem5K3h6JfNDOaZkdl7HKfo__Y778kwMOFBkO2NFlNynnVC3Mda3Br1h5LVnG6SEEb4z0BoBseqxuszJQuHPEOJ0SpA-xIYf7rQnpzJMEioVuVNlxvNApMJ1VoDqpc
+
+位置：Home/stitch_/untitled_screen/code.html（第56行）
+
+
+【如何添加图标（可选）】
+---------------------------------
+图标文件不是必需的，应用可以正常运行。
+如果你想添加图标，按以下步骤操作：
+
+1. 下载上面的图片，保存为 PNG 格式
+
+2. 准备以下尺寸的图标：
+   - icon.png: 1024x1024 像素（应用图标）
+   - splash.png: 1284x2778 像素（启动屏）
+   - adaptive-icon.png: 1024x1024 像素（Android 自适应图标）
+   - favicon.png: 48x48 像素（Web 图标）
+
+3. 将图标文件放到 assets/ 文件夹
+
+4. 在 app.json 中添加图标配置：
+   "icon": "./assets/icon.png",
+   "splash": {
+     "image": "./assets/splash.png",
+     ...
+   },
+   "android": {
+     "adaptiveIcon": {
+       "foregroundImage": "./assets/adaptive-icon.png",
+       ...
+     }
+   },
+   "web": {
+     "favicon": "./assets/favicon.png"
+   }
+
+
+【重要提示】
+---------------------------------
+✅ 当前配置已经可以正常运行，图标不是必需的
+✅ Expo Go 测试时会使用默认图标
+✅ 只有打包发布应用时才需要自定义图标
+
+
+【继续运行项目】
+---------------------------------
+无需添加图标，直接运行：
+
+1. npm install
+2. npx expo start --clear
+3. 选择运行方式（真机/模拟器）
+
+
+【其他原型图片资源】
+---------------------------------
+你可以在以下文件夹找到其他 UI 原型的截图：
+- UI界面/Home.png
+- UI界面/MyFormsScreen.png
+- UI界面/RecordsScreen.png
+- UI界面/MapsScreen.png
+等等...
+
+这些可以作为 UI 设计参考，但不是项目运行所必需的。
+

@@ -1,0 +1,79 @@
+下载并添加图标的方法
+=====================================
+
+【快速方法 - 手动下载】
+---------------------------------
+1. 在浏览器打开这个地址：
+   https://lh3.googleusercontent.com/aida-public/AB6AXuB3HPZyV0g0CKwV8zef8ryBzskTI_w7oGFAeBk-0JL3pmM8_KY4Di-_akVwcCraBWtEXSOymX-SgFb7hzhJAfY5ZU_ZDBGyuGoslhWd8jXdvEkU7Q7_QDOaPr4O4sXnKl2smACdnRjS0YP5upem5K3h6JfNDOaZkdl7HKfo__Y778kwMOFBkO2NFlNynnVC3Mda3Br1h5LVnG6SEEb4z0BoBseqxuszJQuHPEOJ0SpA-xIYf7rQnpzJMEioVuVNlxvNApMJ1VoDqpc
+
+2. 右键保存图片，命名为 icon.png
+
+3. 将图片复制到：
+   C:\Users\Meshy\Desktop\React开发\FormBase\assets\icon.png
+
+4. 在 app.json 中取消注释图标配置
+
+
+【使用 PowerShell 下载（可选）】
+---------------------------------
+在 PowerShell 中运行：
+
+cd "C:\Users\Meshy\Desktop\React开发\FormBase"
+mkdir assets -ErrorAction SilentlyContinue
+
+# 下载图标
+$url = "https://lh3.googleusercontent.com/aida-public/AB6AXuB3HPZyV0g0CKwV8zef8ryBzskTI_w7oGFAeBk-0JL3pmM8_KY4Di-_akVwcCraBWtEXSOymX-SgFb7hzhJAfY5ZU_ZDBGyuGoslhWd8jXdvEkU7Q7_QDOaPr4O4sXnKl2smACdnRjS0YP5upem5K3h6JfNDOaZkdl7HKfo__Y778kwMOFBkO2NFlNynnVC3Mda3Br1h5LVnG6SEEb4z0BoBseqxuszJQuHPEOJ0SpA-xIYf7rQnpzJMEioVuVNlxvNApMJ1VoDqpc"
+Invoke-WebRequest -Uri $url -OutFile "assets\icon.png"
+
+# 复制文件创建其他所需图标
+Copy-Item "assets\icon.png" "assets\splash.png"
+Copy-Item "assets\icon.png" "assets\adaptive-icon.png"
+Copy-Item "assets\icon.png" "assets\favicon.png"
+
+
+【修改 app.json（如果添加了图标）】
+---------------------------------
+在 app.json 中添加这几行：
+
+"icon": "./assets/icon.png",
+
+在 splash 中添加：
+"splash": {
+  "image": "./assets/splash.png",
+  "resizeMode": "contain",
+  "backgroundColor": "#2563EB"
+},
+
+在 android 中添加：
+"android": {
+  "adaptiveIcon": {
+    "foregroundImage": "./assets/adaptive-icon.png",
+    "backgroundColor": "#2563EB"
+  },
+  ...
+},
+
+在 web 中添加：
+"web": {
+  "favicon": "./assets/favicon.png",
+  "bundler": "metro"
+},
+
+
+【重要提示】
+---------------------------------
+❌ Expo 的 app.json 不支持网络 URL
+✅ 但是在应用代码中可以使用网络图片（我们已经实现）
+✅ 图标不是必需的，应用可以正常运行
+✅ 先不管图标，让项目跑起来更重要！
+
+
+【建议】
+---------------------------------
+现在不要管图标，直接运行项目：
+
+npm install
+npx expo start --clear
+
+图标的事情以后再说！
+

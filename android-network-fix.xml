@@ -1,0 +1,23 @@
+<!-- 
+  Android Network Security Configuration
+  如果 Expo Go 无法连接 Supabase，可能需要这个配置
+  
+  但是！Expo Go 应该自动处理 HTTPS，所以这个问题更可能是：
+  1. 表还没创建
+  2. 手机网络问题
+  3. VPN 干扰
+-->
+
+<!-- 如果需要，创建文件：android/app/src/main/res/xml/network_security_config.xml -->
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">supabase.co</domain>
+    </domain-config>
+</network-security-config>

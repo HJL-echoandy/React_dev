@@ -1,0 +1,96 @@
+FormBase 项目 - 安装和运行指南
+=====================================
+
+【重要】在运行前必须配置 API
+---------------------------------
+1. 打开文件：config/api.js
+2. 替换 JWT_TOKEN（从 Blackboard → My Grades 获取）
+3. 替换 USERNAME（填写你的学号，例如 s1234567）
+
+
+【安装步骤】
+---------------------------------
+1. 打开 PowerShell 或命令提示符
+
+2. 进入项目目录：
+   cd "C:\Users\Meshy\Desktop\React开发\FormBase"
+
+3. 安装依赖包：
+   npm install
+   
+   （等待 2-3 分钟，直到安装完成）
+
+
+【运行项目】
+---------------------------------
+1. 启动开发服务器：
+   npx expo start
+
+2. 选择运行方式：
+
+   方式 A - 在真机上运行（推荐）：
+   - 下载 Expo Go 应用（App Store 或 Google Play）
+   - 用手机扫描终端中的二维码
+   - 确保手机和电脑在同一 WiFi
+
+   方式 B - 在 Android 模拟器运行：
+   - 按键盘 a 键
+   - 需要提前安装 Android Studio 和模拟器
+
+   方式 C - 在 iOS 模拟器运行（仅 Mac）：
+   - 按键盘 i 键
+   - 需要提前安装 Xcode
+
+
+【快捷键】
+---------------------------------
+r - 重新加载应用
+m - 切换菜单
+d - 打开开发者工具
+Ctrl + C - 停止服务器
+
+
+【测试功能】
+---------------------------------
+1. 创建表单：侧边栏 → My Forms → 添加表单
+2. 添加字段：进入表单 → 添加字段 → 选择类型
+3. 录入数据：填写表单字段 → 保存记录
+4. 查看记录：切换到 Records 标签
+5. 过滤数据：点击"添加过滤"按钮
+6. 查看地图：切换到 Map 标签（需要位置字段）
+
+
+【常见问题】
+---------------------------------
+Q: 扫码后无法加载？
+A: 确保手机和电脑在同一 WiFi，或尝试：npx expo start --tunnel
+
+Q: API 请求失败？
+A: 检查 config/api.js 中的 JWT_TOKEN 和 USERNAME 是否正确配置
+
+Q: 相机或位置功能不工作？
+A: 使用真机测试，并允许权限（模拟器可能不支持）
+
+
+【提交前准备】
+---------------------------------
+1. 删除 node_modules 文件夹
+2. 更新 README.md 中的学号和姓名
+3. 打包项目：
+   
+   PowerShell 命令：
+   Compress-Archive -Path . -DestinationPath ../s1234567_Firstname_Lastname_ReactNative.zip -Exclude node_modules,.expo
+
+   请将 s1234567_Firstname_Lastname 替换为你的信息
+
+
+【需要帮助？】
+---------------------------------
+- 完整文档：README.md
+- 快速指南：QUICKSTART.md
+- 课程论坛：Ed Discussion
+- 邮箱：COMP2140@eecs.uq.edu.au
+
+
+祝开发顺利！
+
